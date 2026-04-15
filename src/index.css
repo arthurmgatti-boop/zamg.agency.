@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Manrope:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-headline: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  --color-surface: #0e141a;
+  --color-surface-container-low: #161c23;
+  --color-surface-container-high: #252a31;
+  --color-surface-container-highest: #2f353c;
+  --color-surface-container-lowest: #090f15;
+  
+  --color-primary: #c3f5ff;
+  --color-primary-container: #00e5ff;
+  --color-on-primary: #00363d;
+  
+  --color-outline-variant: #3b494c;
+}
+
+@layer base {
+  body {
+    @apply bg-surface text-slate-300 font-body antialiased selection:bg-primary/30 selection:text-primary;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-surface-container-highest/60 backdrop-blur-xl border border-white/5;
+  }
+  
+  .text-glow {
+    text-shadow: 0 0 15px rgba(0, 229, 255, 0.4);
+  }
+  
+  .btn-primary {
+    @apply bg-gradient-to-r from-primary to-primary-container text-on-primary font-bold font-headline tracking-tight px-6 py-2.5 rounded-lg transition-all hover:scale-[1.02] active:scale-95 shadow-[0_10px_20px_rgba(0,229,255,0.2)];
+  }
+}
